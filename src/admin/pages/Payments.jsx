@@ -131,6 +131,7 @@ const fetchPayments = async () => {
           payment.hall_ticket_no?.toLowerCase().includes(searchLower) ||
           payment.payment_mode?.toLowerCase().includes(searchLower) ||
           payment.payment_status?.toLowerCase().includes(searchLower) ||
+          payment.created_at?.toLowerCase().includes(searchLower) ||
           payment.email?.toLowerCase().includes(searchLower)
         );
       }
@@ -157,6 +158,9 @@ const fetchPayments = async () => {
       
       if (filterColumn === "status") {
         return payment.payment_status?.toLowerCase().includes(searchLower);
+      }
+      if (filterColumn === "created_at") {
+        return payment.created_at?.toLowerCase().includes(searchLower);
       }
       
       return true;
@@ -193,7 +197,8 @@ const fetchPayments = async () => {
       payment.mobile_number,
       payment.hall_ticket_no,
       payment.payment_mode,
-      payment.payment_status
+      payment.payment_status,
+      payment.created_at
     ]);
     
     const csvContent = [
@@ -276,6 +281,7 @@ const fetchPayments = async () => {
               <option value="hall_ticket">Hall Ticket</option>
               <option value="payment_mode">Payment Mode</option>
               <option value="status">Status</option>
+              <option value="created_at">Created At</option>
             </select>
           </div>
 
@@ -379,6 +385,7 @@ const fetchPayments = async () => {
                 <th className="p-4 text-left">Hall Ticket</th>
                 <th className="p-4 text-left">Payment Mode</th>
                 <th className="p-4 text-left">Status</th>
+                <th className="p-4 text-left">Created At</th>
               </tr>
             </thead>
             <tbody>
@@ -422,6 +429,12 @@ const fetchPayments = async () => {
                       }
                     `}>
                       {payment.payment_status || "UNKNOWN"}
+                    </span>
+                   </td>
+                   
+                   <td className="p-4">
+                    <span className="capitalize">
+                      {payment.created_at?.toLowerCase()}
                     </span>
                    </td>
                 </tr>
